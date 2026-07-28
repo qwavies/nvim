@@ -53,20 +53,22 @@ vim.opt.showmode = false
 -- require("config.colorscheme")
 
 -- load plugins
-for _, file in ipairs(vim.fn.globpath(vim.fn.stdpath("config") .. "/lua/plugins", "*.lua", false, true)) do
-  dofile(file)
+local plugins_dir = vim.fn.stdpath("config") .. "/lua/plugins"
+for _, file in ipairs(vim.fn.globpath(plugins_dir, "*.lua", false, true)) do
+  local module_name = "plugins." .. vim.fn.fnamemodify(file, ":t:r")
+  require(module_name)
 end
 
 -- source autocmds
 require("config.autocmds")
 
--- source commands
-require("config.commands")
-
 -- source after everything else
 vim.schedule(function()
   -- source keymaps
   require("config.keymaps")
+
+  -- source commands
+  require("config.commands")
 
   -- links nvim clipboard with system clipboard
   vim.opt.clipboard = "unnamedplus"
