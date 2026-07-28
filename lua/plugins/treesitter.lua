@@ -35,6 +35,7 @@ require("nvim-treesitter").install({
   "yaml",
   "sql",
   "xml",
+  "qmljs",
   "vimdoc",
   "comment",
   "make",
@@ -47,4 +48,4 @@ require("nvim-treesitter").install({
   "gitcommit",
   "gitignore",
   "gitattributes",
-}):wait(300000) -- max. 5 minutes
+})
