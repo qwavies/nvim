@@ -6,62 +6,23 @@ vim.pack.add({
 })
 
 local autoinstalled_servers = {
-  -- NOTE: add new servers here.
-  -- Will be installed automatically
-
-  -- lua
-  "lua_ls",
-
-  -- python
-  "pyright",
-
-  -- c, c++
-  "clangd",
-
-  -- rust
-  "rust_analyzer",
-
-  -- java
-  -- "jdtls",
-
-  -- javascript/typescript
-  "ts_ls",
-
-  -- html
-  "html",
-
-  -- css
-  "cssls",
+  "lua_ls", -- lua
+  "pyright", -- python
+  "clangd", -- c, c++
+  -- "cmake", -- cmake
+  "rust_analyzer", -- rust
+  -- "jdtls", -- java
+  "ts_ls", -- javascript/typescript
+  "html", -- html
+  "cssls", -- css
   -- "tailwindcss"
-
-  -- bash
-  "bashls",
-
-  -- markdown
-  "marksman",
-
-  -- json
-  "jsonls",
-
-  -- toml
-  "taplo",
-
-  -- yaml
-  "yamlls",
-
-  -- docker
-  -- "dockerls",
-
-  -- cmake
-  -- "cmake",
+  "bashls", -- bash
+  "marksman", -- markdown
+  "jsonls", -- json
+  "taplo", -- toml
+  "yamlls", -- yaml
+  -- "dockerls", -- docker
 }
-
--- helper function for inlay hints
-local on_attach = function(client, bufnr)
-  if client.server_capabilities.inlayHintProvider then
-    vim.lsp.inlay_hint.enable(true, { bufnr = bufnr })
-  end
-end
 
 require("mason").setup({
   ui = {
@@ -76,14 +37,6 @@ require("mason").setup({
 require("mason-lspconfig").setup({
   ensure_installed = autoinstalled_servers,
   automatic_installation = true,
-  handlers = {
-    -- Default handler - applies to all servers
-    function(server_name)
-      require("lspconfig")[server_name].setup({
-        on_attach = on_attach,
-      })
-    end,
-  },
 })
 
 require("lazydev").setup({
