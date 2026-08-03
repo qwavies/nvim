@@ -96,6 +96,14 @@ require("catppuccin").setup({
         style = {},
       },
 
+      BlinkIndentScope = {
+        fg = colors.subtext0,
+      },
+      BlinkIndentUnderline = {
+        sp = colors.subtext0,
+        style = { "underline" },
+      },
+
       ["@keyword.operator"] = {
         fg = colors.teal
       }
