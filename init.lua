@@ -62,14 +62,13 @@ end
 -- source autocmds
 require("config.autocmds")
 
--- source after everything else
+-- source keymaps
+require("config.keymaps")
+
+-- source commands
+require("config.commands")
+
 vim.schedule(function()
-  -- source keymaps
-  require("config.keymaps")
-
-  -- source commands
-  require("config.commands")
-
   -- links nvim clipboard with system clipboard
   vim.opt.clipboard = "unnamedplus"
 end)
