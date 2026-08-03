@@ -56,32 +56,6 @@ local autoinstalled_servers = {
   -- "cmake",
 }
 
-vim.diagnostic.config({
-  virtual_text = {
-    prefix = function(diagnostic)
-      local icons = {
-        [vim.diagnostic.severity.ERROR] = " ",
-        [vim.diagnostic.severity.WARN] = " ",
-        [vim.diagnostic.severity.HINT] = "󰌵",
-        [vim.diagnostic.severity.INFO] = " ",
-      }
-      return icons[diagnostic.severity] or "●"
-    end,
-
-    spacing = 2,
-    source = false,
-    virt_text_pos = "eol",
-  },
-  signs = false, -- removes sign column
-  underline = true,
-  update_in_insert = false,
-  severity_sort = true,
-  float = { -- for checking with vim.diagnostic.open_float (bound to <C-k>)
-    border = nil,
-    source = true,
-  }
-})
-
 -- helper function for inlay hints
 local on_attach = function(client, bufnr)
   if client.server_capabilities.inlayHintProvider then

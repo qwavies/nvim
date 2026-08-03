@@ -68,6 +68,9 @@ require("config.keymaps")
 -- source commands
 require("config.commands")
 
+-- source diagnostics
+require("config.diagnostics")
+
 vim.schedule(function()
   -- links nvim clipboard with system clipboard
   vim.opt.clipboard = "unnamedplus"
