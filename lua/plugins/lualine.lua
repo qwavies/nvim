@@ -3,12 +3,23 @@ vim.pack.add({
   "https://github.com/nvim-tree/nvim-web-devicons",
 })
 
-require("lualine").setup {
+
+local override = {}
+if require("config.colorscheme").is_toggled() then
+  override = require("config.colorscheme").get_lualine_colorscheme()
+end
+
+local theme = vim.tbl_deep_extend(
+  "force",
+  require("lualine.themes.auto"),
+  override
+)
+
+require("lualine").setup({
   options = {
     icons_enabled = true,
-    theme = "auto",
+    theme = theme,
     component_separators = { left = "", right = ""},
-    -- section_separators = { left = "", right = ""},
     section_separators = { left = "", right = ""},
     disabled_filetypes = {
       statusline = {},
@@ -34,13 +45,13 @@ require("lualine").setup {
         "CursorMoved",
         "CursorMovedI",
         "ModeChanged",
-        "RecordingEnter", -- start macro
-        "RecordingLeave", -- leave macro
+        "RecordingEnter",
+        "RecordingLeave",
       },
     }
   },
   sections = {
-    lualine_a = {"mode"},
+    lualine_a = { "mode" },
     lualine_b = {
       "branch",
       "diff",
@@ -72,4 +83,4 @@ require("lualine").setup {
   winbar = {},
   inactive_winbar = {},
   extensions = {}
-}
+})

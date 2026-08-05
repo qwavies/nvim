@@ -1,6 +1,6 @@
 -- experimental, many things don't work properly such as the lualine transparency
 -- also need to disable the catppuccin colorscheme
-local toggled = false
+local toggled = true
 
 local M = {}
 
@@ -14,6 +14,8 @@ local M = {}
 -- Yazi border
 -- notifly colors
 
+vim.opt.termguicolors = true
+vim.cmd.colorscheme("catppuccin")
 
 local function apply_color(name, val)
   if toggled then
@@ -57,11 +59,12 @@ local comment_bg = "#606060"
 local visual_bg = "#535466"
 
 -- make background transparent
-apply_color("Normal", { fg = text, bg = "None" })
+apply_color("Normal", { fg = text, bg = "none" })
+apply_color("StatusLine", { fg = text, bg = "none" })
 
 -- apply color to floating windows
 apply_color("NormalFloat", { bg = background })
-apply_color("FloatBorder", { fg = highlight, bg = "None" })
+apply_color("FloatBorder", { fg = highlight, bg = "none" })
 
 -- Completion menu
 apply_color("Pmenu", { bg = background })
@@ -149,38 +152,48 @@ apply_color("@constructor", { fg = subtext0 })
 
 -- Lualine
 function M.get_lualine_colorscheme()
+  -- :hi lualine<Tab> to inspect highlight colours
   return {
     normal = {
-      a = { fg = surface0, bg = blue, gui = "bold" },
+      a = { fg = mantle, bg = blue, gui = "bold" },
       b = { fg = blue, bg = surface0 },
-      c = { fg = text }
+      c = { fg = text, bg = "none" }
     },
     insert = {
-      a = { fg = surface0, bg = blue, gui = "bold" },
-      b = { fg = blue, bg = surface0 },
-      c = { fg = text }
+      a = { fg = base, bg = green, gui = "bold" },
+      b = { fg = green, bg = surface0 },
+      c = { fg = text, bg = "none" }
     },
     visual = {
-      a = { fg = surface0, bg = blue, gui = "bold" },
-      b = { fg = blue, bg = surface0 },
-      c = { fg = text }
+      a = { fg = base, bg = mauve, gui = "bold" },
+      b = { fg = mauve, bg = surface0 },
+      c = { fg = text, bg = "none" }
     },
     replace = {
-      a = { fg = surface0, bg = blue, gui = "bold" },
-      b = { fg = blue, bg = surface0 },
-      c = { fg = text }
+      a = { fg = base, bg = red, gui = "bold" },
+      b = { fg = red, bg = surface0 },
+      c = { fg = text, bg = "none" }
     },
     command = {
-      a = { fg = surface0, bg = blue, gui = "bold" },
-      b = { fg = blue, bg = surface0 },
-      c = { fg = text }
+      a = { fg = base, bg = peach, gui = "bold" },
+      b = { fg = peach, bg = surface0 },
+      c = { fg = text, bg = "none" }
+    },
+    terminal = {
+      a = { fg = base, bg = green, gui = "bold" },
+      b = { fg = green, bg = surface0 },
+      c = { fg = text, bg = "none" }
     },
     inactive = {
-      a = { fg = surface0, bg = blue, gui = "bold" },
-      b = { fg = blue, bg = surface0 },
-      c = { fg = text }
+      a = { fg = blue, bg = "none" },
+      b = { fg = surface1, bg = "none", gui = "bold" },
+      c = { fg = overlay0, bg = "none" }
     }
   }
+end
+
+function M.is_toggled()
+  return toggled
 end
 
 return M
