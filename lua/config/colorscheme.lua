@@ -1,6 +1,6 @@
 -- experimental, many things don't work properly such as the lualine transparency
 -- also need to disable the catppuccin colorscheme
-local toggled = true
+local toggled = false
 
 local M = {}
 
@@ -38,7 +38,7 @@ local sky = "#99d1db"
 local sapphire = "#85c1de"
 local blue = "#8caaee"
 local lavender = "#babbf1"
-local text = "#c6d0fc"
+local text = "#c6d0f5"
 local subtext1 = "#b5bfe2"
 local subtext0 = "#a5adce"
 local overlay2 = "#949cbb"
@@ -61,6 +61,7 @@ local visual_bg = "#535466"
 -- make background transparent
 apply_color("Normal", { fg = text, bg = "none" })
 apply_color("StatusLine", { fg = text, bg = "none" })
+apply_color("StatusLineNC", { fg = text, bg = "none" })
 
 -- apply color to floating windows
 apply_color("NormalFloat", { bg = background })
@@ -104,6 +105,44 @@ apply_color("Search", { fg = text, bg = background })
 apply_color("CurSearch", { fg = text, bg = unselected })
 apply_color("IncSearch", { fg = text, bg = unselected })
 
+-- LSP related
+apply_color("LspInlayHint", { fg = unselected, bg = comment_bg })
+
+-- Diagnostics
+apply_color("DiagnosticVirtualTextError", { fg = red })
+apply_color("DiagnosticVirtualTextWarn", { fg = yellow })
+apply_color("DiagnosticVirtualTextInfo", { fg = sky })
+apply_color("DiagnosticVirtualTextHint", { fg = teal })
+
+apply_color("DiagnosticUnderlineError", { sp = red, underline = true })
+apply_color("DiagnosticUnderlineWarn", { sp = yellow, underline = true })
+apply_color("DiagnosticUnderlineInfo", { sp = sky, underline = true })
+apply_color("DiagnosticUnderlineHint", { sp = teal, underline = true })
+
+apply_color("DiagnosticUnnecessary", { fg = overlay1 })
+
+-- GitSigns
+apply_color("GitSignsAddNr", { fg = green, bold = true })
+apply_color("GitSignsChangeNr", { fg = peach, bold = true })
+apply_color("GitSignsDeleteNr", { fg = red, bold = true })
+apply_color("GitSignsStagedAddNr", { fg = "#66A23F", bold = true })
+apply_color("GitSignsStagedChangeNr", { fg = "#E56424", bold = true })
+apply_color("GitSignsStagedDeleteNr", { fg = "#CE272A", bold = true })
+
+-- Completion
+apply_color("CmpGhostText", {
+  fg = unselected,
+  -- bg = comment_bg,
+})
+apply_color("BlinkCmpGhostText", {
+  fg = unselected,
+  -- bg = comment_bg,
+})
+
+-- Blink Indent
+apply_color("BlinkIndentScope", { fg = subtext0 })
+apply_color("BlinkIndentUnderline", { sp = subtext0, underline = true })
+
 -- Telescope 
 apply_color("TelescopeBorder", { fg = highlight })
 -- apply_color("TelescopeNormal", {})
@@ -128,6 +167,8 @@ apply_color("Conditional", { fg = mauve })
 apply_color("Repeat",      { fg = mauve })
 apply_color("Label",       { fg = mauve })
 apply_color("Operator",    { fg = sky })
+
+-- TODO: remove
 -- apply_color("PreProc", {})
 -- apply_color("Include", {})
 -- apply_color("Define", {})
