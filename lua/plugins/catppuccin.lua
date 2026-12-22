@@ -11,11 +11,11 @@ require("catppuccin").setup({
 
   custom_highlights = function(colors)
     return {
-      Comment = {
-        fg = "#BBBBBB",
-        bg = "#606060",
-        style = {},
-      },
+      -- Comment = {
+      --   fg = "#BBBBBB",
+      --   bg = "#606060",
+      --   style = {},
+      -- },
 
       Visual = {
         bg = "#535466",
