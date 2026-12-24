@@ -13,9 +13,10 @@ require("smear_cursor").setup({
   time_interval = 17, -- ms
   stiffness = 0.9,
   trailing_stiffness = 0.4,
-  damping = 0.99, -- stops bouncing
+  damping = 1, -- stops bouncing
 
   -- anticipation = 0.2,
   -- distance_stop_animating = 0.6,
 
+  legacy_computing_symbols_support = true, -- gets rid of grey bg, works with Caskaydia Code
 })
