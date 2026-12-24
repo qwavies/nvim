@@ -3,7 +3,7 @@ vim.api.nvim_create_autocmd("TextYankPost", {
   group = vim.api.nvim_create_augroup("HighlightOnYank", { clear = true }),
   desc = "Highlight when yanking (copying) text",
   callback = function()
-    vim.hl.on_yank({ higroup = "YankHighlight", timeout = 300 })
+    vim.hl.hl_op({ higroup = "YankHighlight", timeout = 300 })
   end,
 })
 
