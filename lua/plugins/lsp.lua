@@ -19,7 +19,7 @@ local autoinstalled_servers = {
   "bashls", -- bash
   "marksman", -- markdown
   "jsonls", -- json
-  "taplo", -- toml
+  "tombi", -- toml
   "yamlls", -- yaml
   -- "dockerls", -- docker
 }
