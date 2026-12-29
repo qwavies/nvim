@@ -15,6 +15,9 @@ vim.opt.linebreak = true
 -- disables signcolumn
 vim.opt.signcolumn = "no"
 
+-- enable external config
+vim.opt.exrc = true
+
 -- set default tabs to 4 spaces
 -- will be overriden if a specific file type is read from ./ftplugin/
 local tab_size = 4
