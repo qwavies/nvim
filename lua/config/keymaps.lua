@@ -25,6 +25,7 @@ vim.keymap.set("n", "<leader>u", "<cmd>Undotree<CR>", { desc = "Open Undotree" }
 vim.keymap.set("n", "\\", function()
   vim.notify("Checking for updates...")
   vim.pack.update()
+  require("nvim-treesitter").update()
 end, { desc = "Update all plugins with vim.pack" })
 
 -- Open Mason LSP manager
