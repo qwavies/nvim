@@ -14,7 +14,7 @@
       "src": "https://github.com/saghen/blink.indent"
     },
     "crates.nvim": {
-      "rev": "c5c50753e2b067b0a78eb96e6b3abccd960f7b8d",
+      "rev": "614334478998b4c3c098405af84dfa3989e5b983",
       "src": "https://github.com/saecki/crates.nvim"
     },
     "flash.nvim": {
@@ -38,7 +38,7 @@
       "src": "https://github.com/developedbyed/marko.nvim"
     },
     "markview.nvim": {
-      "rev": "ea8840695d53e939005e9e8579e63cafd3699b67",
+      "rev": "7777b2ad34ec3d26198f903e2a7ee7b1ab8157ac",
       "src": "https://github.com/OXY2DEV/markview.nvim"
     },
     "mason-lspconfig.nvim": {
@@ -62,7 +62,7 @@
       "src": "https://github.com/catgoose/nvim-colorizer.lua"
     },
     "nvim-lspconfig": {
-      "rev": "f8af3741eff36b4034edcf7f624e461ce3e0d055",
+      "rev": "82a7c21e36349252857e12188f991c0316d1fa9e",
       "src": "https://github.com/neovim/nvim-lspconfig"
     },
     "nvim-notify": {
@@ -70,7 +70,7 @@
       "src": "https://github.com/rcarriga/nvim-notify"
     },
     "nvim-treesitter": {
-      "rev": "e5761b293d91875585ff3d96b60fb9d7d778d30a",
+      "rev": "3ca18ed2ea06d79102f9996e06551a5af2ec1814",
       "src": "https://github.com/nvim-treesitter/nvim-treesitter"
     },
     "nvim-treesitter-context": {
@@ -110,7 +110,7 @@
       "src": "https://github.com/folke/which-key.nvim"
     },
     "yazi.nvim": {
-      "rev": "edd657bbfff63e2fc7f8a69db01af50e9d7d770b",
+      "rev": "7ef79c6d36cd0c83605f9eefcfc0ac8f0d3fdbc2",
       "src": "https://github.com/mikavilpas/yazi.nvim"
     }
   }
