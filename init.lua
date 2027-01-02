@@ -9,7 +9,7 @@ vim.opt.undofile = true
 vim.opt.scrolloff = 6
 
 -- enable line wrapping
-vim.opt.wrap = true
+vim.opt.wrap = false
 vim.opt.linebreak = true
 
 -- disables signcolumn
